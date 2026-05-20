@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bookmarks</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --bg:#080818;
+  --bg2:#0c0b1f;
+  --card:#111126;
+  --card2:#151533;
+  --text:#f4f1ff;
+  --muted:#b7b0d6;
+  --accent:#8b5cf6;
+  --accent2:#c084fc;
+  --accent3:#6d28d9;
+  --danger:#fb7185;
+  --fav:#fbbf24;
+  --border:rgba(255,255,255,.08);
+  --shadow:0 16px 40px rgba(0,0,0,.35);
+  --radius:16px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(139,92,246,.16), transparent 30%),
+    radial-gradient(circle at top right, rgba(192,132,252,.10), transparent 35%),
+    linear-gradient(180deg, #050510 0%, #090816 45%, #050510 100%);
+}
+.layout{
+  display:flex;
+  min-height:100vh;
+}
+.sidebar{
+  width:270px;
+  background:linear-gradient(180deg, rgba(17,17,38,.98), rgba(10,10,24,.98));
+  border-right:1px solid var(--border);
+  padding:22px 18px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  box-shadow:inset -1px 0 0 rgba(255,255,255,.03);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:24px;
+}
+.avatar{
+  width:48px;
+  height:48px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-weight:800;
+  background:linear-gradient(135deg, var(--accent3), var(--accent2));
+  box-shadow:0 12px 24px rgba(139,92,246,.25);
+}
+.brand h2{
+  margin:0;
+  font-size:18px;
+}
+.brand p{
+  margin:3px 0 0;
+  font-size:12px;
+  color:var(--muted);
+}
+.sidebar ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.sidebar li{margin:6px 0}
+.sidebar a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px;
+  border-radius:14px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:600;
+  transition:.2s ease;
+  border:1px solid transparent;
+}
+.sidebar a i{
+  width:18px;
+  text-align:center;
+  color:var(--accent2);
+}
+.sidebar li.active a,
+.sidebar a:hover{
+  background:linear-gradient(135deg, rgba(139,92,246,.18), rgba(192,132,252,.10));
+  border-color:rgba(139,92,246,.25);
+  color:#fff;
+  transform:translateX(2px);
+}
+.main{
+  flex:1;
+  padding:28px;
+}
+.container{
+  max-width:1160px;
+  margin:0 auto;
+}
+.page-title{
+  margin-bottom:18px;
+}
+.page-title h1{
+  margin:0;
+  font-size:28px;
+  letter-spacing:.2px;
+}
+.page-title p{
+  margin:6px 0 0;
+  color:var(--muted);
+}
+.card{
+  background:linear-gradient(180deg, rgba(21,21,51,.96), rgba(15,15,34,.96));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px;
+  margin-bottom:16px;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 12px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.03);
+  font-weight:700;
+  color:var(--text);
+}
+.small{font-size:13px;color:var(--muted)}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1fr 1fr auto;
+  gap:10px;
+}
+.grid input,.grid select{
+  width:100%;
+  padding:11px 12px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  outline:none;
+}
+.grid input::placeholder,
+.search input::placeholder{
+  color:#8f88b3;
+}
+.grid input:focus,.grid select:focus,.search input:focus{
+  border-color:rgba(192,132,252,.45);
+  box-shadow:0 0 0 3px rgba(139,92,246,.14);
+}
+button{
+  border:none;
+  border-radius:12px;
+  padding:10px 14px;
+  cursor:pointer;
+  font-weight:700;
+  transition:.2s ease;
+}
+button:hover{transform:translateY(-1px)}
+.btn-primary{
+  background:linear-gradient(135deg, var(--accent3), var(--accent2));
+  color:#fff;
+  box-shadow:0 10px 20px rgba(139,92,246,.18);
+}
+.btn-soft{
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+.btn-soft:hover{
+  background:rgba(255,255,255,.07);
+}
+.btn-danger{
+  background:linear-gradient(135deg, #fb7185, #f43f5e);
+  color:#fff;
+}
+.btn-fav{
+  background:transparent;
+  color:var(--fav);
+  font-size:18px;
+  padding:6px 8px;
+}
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+.search{flex:1;min-width:240px}
+.search input{
+  width:100%;
+  padding:11px 12px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stats .badge{
+  background:linear-gradient(135deg, rgba(139,92,246,.15), rgba(192,132,252,.08));
+}
+.list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.book{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+}
+.icon{
+  width:50px;
+  height:50px;
+  border-radius:14px;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  flex:0 0 auto;
+  box-shadow:0 10px 24px rgba(0,0,0,.22);
+}
+.meta{flex:1;min-width:0}
+.meta .name{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  font-weight:800;
+}
+.meta .desc{
+  margin-top:4px;
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.5;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 8px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.04);
+  font-size:12px;
+  color:#ddd7f7;
+}
+.actions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  margin-top:10px;
+}
+a.link{
+  color:var(--accent2);
+  text-decoration:none;
+  font-weight:700;
+}
+a.link:hover{text-decoration:underline}
+.empty{
+  grid-column:1/-1;
+  padding:24px;
+  text-align:center;
+  color:var(--muted);
+}
+.footer-note{
+  margin-top:10px;
+  font-size:13px;
+  color:var(--muted);
+}
+@media (max-width:1000px){
+  .grid{grid-template-columns:1fr 1fr 1fr}
+  .sidebar{width:230px}
+}
+@media (max-width:780px){
+  .layout{flex-direction:column}
+  .sidebar{
+    width:100%;
+    height:auto;
+    position:relative;
+  }
+  .main{padding:16px}
+  .list{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="avatar">NS</div>
+      <div>
+        <h2>Nethra</h2>
+        <p>Computer Science</p>
+      </div>
+    </div>
+
+    <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i>Home</a></li>
+      <li><a href="classes.html"><i class="fas fa-chalkboard"></i>Classes</a></li>
+      <li><a href="records.html"><i class="fas fa-file-alt"></i>Records</a></li>
+      <li class="active"><a href="bookmarks.html"><i class="fas fa-bookmark"></i>Bookmarks</a></li>
+      <li><a href="message.html"><i class="fas fa-message"></i>Message</a></li>
+      <li><a href="setting.html"><i class="fas fa-cog"></i>Settings</a></li>
+      <li><a href="sing.html"><i class="fas fa-sign-out-alt"></i>Sign-in</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+      <div class="page-title">
+        <h1>My Bookmarks Library</h1>
+        <p>Save, organize, favorite, and manage your learning resources like a real library.</p>
+      </div>
+
+      <div class="card">
+        <div class="topbar">
+          <div>
+            <div style="font-weight:800;font-size:18px">Library Control</div>
+            <div class="small">Add books, keep favorites, and edit or delete anytime.</div>
+          </div>
+          <div class="stats">
+            <span class="badge">Total: <span id="totalCount">0</span></span>
+            <span class="badge">Favorites: <span id="favCount">0</span></span>
+          </div>
+        </div>
+
+        <div class="grid" style="margin-bottom:12px">
+          <input id="titleInput" type="text" placeholder="Book title" />
+          <input id="authorInput" type="text" placeholder="Author" />
+          <input id="yearInput" type="number" placeholder="Year" />
+          <input id="urlInput" type="text" placeholder="Link (https://...)" />
+          <select id="genreInput">
+            <option>Resources</option>
+            <option>Tutorials</option>
+            <option>Documentation</option>
+            <option>Novel</option>
+            <option>Reference</option>
+            <option>Other</option>
+          </select>
+          <button class="btn-primary" id="addBtn">Add Book</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search">
+            <input id="searchInput" type="text" placeholder="Search title, author, genre, year..." />
+          </div>
+          <div class="filters">
+            <button class="btn-soft" id="allBtn">All</button>
+            <button class="btn-soft" id="favBtn">Favorites</button>
+            <button class="btn-soft" id="exportBtn">Export</button>
+            <button class="btn-soft" id="importBtn">Import</button>
+            <button class="btn-danger" id="clearBtn">Delete All</button>
+          </div>
+        </div>
+
+        <div id="list" class="list"></div>
+        <div class="footer-note">Everything is saved in your browser using localStorage, so the library stays after refresh.</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const KEY = 'bookmarks_library_v1';
+
+const els = {
+  list: document.getElementById('list'),
+  totalCount: document.getElementById('totalCount'),
+  favCount: document.getElementById('favCount'),
+  titleInput: document.getElementById('titleInput'),
+  authorInput: document.getElementById('authorInput'),
+  yearInput: document.getElementById('yearInput'),
+  urlInput: document.getElementById('urlInput'),
+  genreInput: document.getElementById('genreInput'),
+  searchInput: document.getElementById('searchInput'),
+  addBtn: document.getElementById('addBtn'),
+  clearBtn: document.getElementById('clearBtn'),
+  exportBtn: document.getElementById('exportBtn'),
+  importBtn: document.getElementById('importBtn'),
+  allBtn: document.getElementById('allBtn'),
+  favBtn: document.getElementById('favBtn')
+};
+
+let books = load();
+let viewMode = 'all';
+
+function uid(){
+  return 'b_' + Math.random().toString(36).slice(2,10);
+}
+
+function load(){
+  try{
+    const data = JSON.parse(localStorage.getItem(KEY));
+    if(Array.isArray(data) && data.length) return data;
+  }catch(e){}
+  return seed();
+}
+
+function seed(){
+  const arr = [
+    {title:'University Library', author:'Campus', year:'2024', url:'https://library.university.edu', genre:'Resources', fav:false},
+    {title:'JavaScript.info', author:'Ilya Kantor', year:'2025', url:'https://javascript.info', genre:'Tutorials', fav:true},
+    {title:'MDN Web Docs', author:'Mozilla', year:'2025', url:'https://developer.mozilla.org', genre:'Documentation', fav:true},
+    {title:'GitHub', author:'GitHub', year:'2025', url:'https://github.com', genre:'Resources', fav:false},
+    {title:'CSS-Tricks', author:'Chris Coyier', year:'2025', url:'https://css-tricks.com', genre:'Tutorials', fav:false},
+    {title:'React Documentation', author:'Meta', year:'2025', url:'https://react.dev', genre:'Documentation', fav:true},
+    {title:'Eloquent JavaScript', author:'Marijn Haverbeke', year:'2024', url:'https://eloquentjavascript.net', genre:'Reference', fav:false},
+    {title:'W3Schools HTML', author:'W3Schools', year:'2024', url:'https://www.w3schools.com/html/', genre:'Documentation', fav:false}
+  ].map(x => ({ id:uid(), ...x }));
+  save(arr);
+  return arr;
+}
+
+function save(data){
+  localStorage.setItem(KEY, JSON.stringify(data));
+}
+
+function normalizeUrl(v){
+  let u = (v || '').trim();
+  if(!u) return '';
+  if(!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  try{
+    new URL(u);
+    return u;
+  }catch(e){
+    return '';
+  }
+}
+
+function colorFrom(text){
+  let sum = 0;
+  for(let i=0;i<text.length;i++) sum += text.charCodeAt(i);
+  const hue = 265 + (sum % 35);
+  return `linear-gradient(135deg,hsl(${hue} 75% 52%),hsl(${(hue+22)%360} 78% 62%))`;
+}
+
+function initials(name){
+  return name.split(/\s+/).slice(0,2).map(s => s[0] || '').join('').toUpperCase().slice(0,2) || 'B';
+}
+
+function filteredBooks(){
+  const q = els.searchInput.value.trim().toLowerCase();
+  return books.filter(b => {
+    const matchMode = viewMode === 'fav' ? b.fav : true;
+    const hay = `${b.title} ${b.author} ${b.year} ${b.genre} ${b.url}`.toLowerCase();
+    return matchMode && (!q || hay.includes(q));
+  });
+}
+
+function render(){
+  const data = filteredBooks();
+  els.list.innerHTML = '';
+  els.totalCount.textContent = books.length;
+  els.favCount.textContent = books.filter(b => b.fav).length;
+
+  if(!data.length){
+    els.list.innerHTML = `<div class="empty">No books found.</div>`;
+    return;
+  }
+
+  data.forEach(book => {
+    const card = document.createElement('div');
+    card.className = 'book';
+
+    const icon = document.createElement('div');
+    icon.className = 'icon';
+    icon.style.background = colorFrom(book.title || 'book');
+    icon.textContent = initials(book.title || 'Book');
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+
+    const nameRow = document.createElement('div');
+    nameRow.className = 'name';
+    nameRow.innerHTML = `
+      <span>${escapeHtml(book.title)}</span>
+      ${book.fav ? '<span class="pill">Favorite</span>' : ''}
+      <span class="pill">${escapeHtml(book.genre)}</span>
+    `;
+
+    const desc = document.createElement('div');
+    desc.className = 'desc';
+    desc.innerHTML = `
+      Author: ${escapeHtml(book.author || 'Unknown')}<br>
+      Year: ${escapeHtml(String(book.year || '-'))}<br>
+      Link: <a class="link" href="${escapeAttr(book.url)}" target="_blank" rel="noopener">Open book</a>
+    `;
+
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+
+    const favBtn = document.createElement('button');
+    favBtn.className = 'btn-fav';
+    favBtn.textContent = book.fav ? '★' : '☆';
+    favBtn.title = 'Favorite';
+    favBtn.onclick = () => toggleFav(book.id);
+
+    const editBtn = document.createElement('button');
+    editBtn.className = 'btn-soft';
+    editBtn.textContent = 'Edit';
+    editBtn.onclick = () => editBook(book.id);
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'btn-danger';
+    delBtn.textContent = 'Delete';
+    delBtn.onclick = () => removeBook(book.id);
+
+    actions.appendChild(favBtn);
+    actions.appendChild(editBtn);
+    actions.appendChild(delBtn);
+
+    meta.appendChild(nameRow);
+    meta.appendChild(desc);
+    meta.appendChild(actions);
+
+    card.appendChild(icon);
+    card.appendChild(meta);
+    els.list.appendChild(card);
+  });
+}
+
+function addBook(){
+  const title = els.titleInput.value.trim();
+  const author = els.authorInput.value.trim();
+  const year = els.yearInput.value.trim();
+  const url = normalizeUrl(els.urlInput.value.trim());
+  const genre = els.genreInput.value;
+
+  if(!title || !author || !year || !url){
+    alert('Please fill title, author, year, and a valid URL.');
+    return;
+  }
+
+  books.unshift({
+    id: uid(),
+    title,
+    author,
+    year,
+    url,
+    genre,
+    fav: false
+  });
+
+  save(books);
+  clearInputs();
+  render();
+}
+
+function clearInputs(){
+  els.titleInput.value = '';
+  els.authorInput.value = '';
+  els.yearInput.value = '';
+  els.urlInput.value = '';
+  els.genreInput.value = 'Resources';
+  els.titleInput.focus();
+}
+
+function removeBook(id){
+  if(!confirm('Delete this book?')) return;
+  books = books.filter(b => b.id !== id);
+  save(books);
+  render();
+}
+
+function toggleFav(id){
+  books = books.map(b => b.id === id ? {...b, fav: !b.fav} : b);
+  save(books);
+  render();
+}
+
+function editBook(id){
+  const b = books.find(x => x.id === id);
+  if(!b) return;
+
+  const title = prompt('Book title', b.title);
+  if(title === null) return;
+  const author = prompt('Author', b.author);
+  if(author === null) return;
+  const year = prompt('Year', b.year);
+  if(year === null) return;
+  const url = prompt('Link', b.url);
+  if(url === null) return;
+  const genre = prompt('Genre', b.genre);
+  if(genre === null) return;
+
+  const fixedUrl = normalizeUrl(url);
+  if(!fixedUrl){
+    alert('Invalid URL.');
+    return;
+  }
+
+  b.title = title.trim() || b.title;
+  b.author = author.trim() || b.author;
+  b.year = year.trim() || b.year;
+  b.url = fixedUrl;
+  b.genre = genre.trim() || b.genre;
+
+  save(books);
+  render();
+}
+
+function clearAll(){
+  if(!confirm('Delete all books from the library?')) return;
+  books = [];
+  save(books);
+  render();
+}
+
+function exportBooks(){
+  const blob = new Blob([JSON.stringify(books, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'book-library.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function importBooks(){
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'application/json';
+  input.onchange = () => {
+    const file = input.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try{
+        const arr = JSON.parse(e.target.result);
+        if(!Array.isArray(arr)) throw new Error('Invalid file');
+        const incoming = arr
+          .filter(x => x && x.title && x.url)
+          .map(x => ({
+            id: uid(),
+            title: String(x.title),
+            author: String(x.author || 'Unknown'),
+            year: String(x.year || ''),
+            url: normalizeUrl(String(x.url)),
+            genre: String(x.genre || 'Other'),
+            fav: !!x.fav
+          }))
+          .filter(x => x.url);
+        books = [...incoming, ...books];
+        save(books);
+        render();
+        alert('Import complete.');
+      }catch(err){
+        alert('Could not import file.');
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function escapeHtml(s){
+  return String(s)
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;')
+    .replaceAll('"','&quot;')
+    .replaceAll("'","&#39;");
+}
+function escapeAttr(s){ return escapeHtml(s).replaceAll('`','&#96;'); }
+
+els.addBtn.onclick = addBook;
+els.clearBtn.onclick = clearAll;
+els.exportBtn.onclick = exportBooks;
+els.importBtn.onclick = importBooks;
+els.allBtn.onclick = () => { viewMode = 'all'; render(); };
+els.favBtn.onclick = () => { viewMode = 'fav'; render(); };
+els.searchInput.oninput = render;
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Enter' &&
+     (document.activeElement === els.titleInput ||
+      document.activeElement === els.authorInput ||
+      document.activeElement === els.yearInput ||
+      document.activeElement === els.urlInput)){
+    addBook();
+  }
+});
+
+render();
+clearInputs();
+</script>
+</body>
+</html>

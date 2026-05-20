@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Courses</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="main">
+    <!-- Left big -->
+    <div>
+      <div class="hero-gradient">
+        <div class="section-title" style="margin:0;">Courses</div>
+        <div style="margin-top:10px;color:rgba(255,255,255,.9);font-weight:700;">
+          Explore your classes and track what’s next.
+        </div>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="section-title">Your enrolled courses</div>
+          <div class="grid" id="coursesGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="section-title" style="font-size:20px;margin-bottom:14px;">Quick Stats</div>
+
+        <div class="stats" style="grid-template-columns:1fr; gap:12px;">
+          <div class="stat-tile">
+            <div class="stat-ico">📚</div>
+            <div>
+              <div class="stat-title" id="statCourses">0 Courses</div>
+              <div class="stat-sub">Enrolled today</div>
+            </div>
+          </div>
+
+          <div class="stat-tile">
+            <div class="stat-ico">📈</div>
+            <div>
+              <div class="stat-title" id="statOverall">0% Progress</div>
+              <div class="stat-sub">Overall completion</div>
+            </div>
+          </div>
+
+          <div class="stat-tile">
+            <div class="stat-ico">📝</div>
+            <div>
+              <div class="stat-title" id="statAssignments">0 Assignments</div>
+              <div class="stat-sub">Due / assigned</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:16px"></div>
+
+        <div class="section-title" style="font-size:20px;margin-bottom:10px;">Class Progress</div>
+        <div class="progress-list" id="progressList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for course details -->
+  <div class="modal-overlay" id="courseModalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <div style="font-weight:1000;" id="modalTitle">Course</div>
+        <button class="modal-close" id="modalClose">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="kv">
+          <div class="k">Instructor</div><div class="v" id="modalInstructor">—</div>
+          <div class="k">Level</div><div class="v" id="modalLevel">—</div>
+          <div class="k">Category</div><div class="v" id="modalCategory">—</div>
+          <div class="k">Completion</div><div class="v" id="modalCompletion">—</div>
+        </div>
+        <div style="height:14px"></div>
+        <div style="color:rgba(255,255,255,.85);font-weight:750;" id="modalDesc"></div>
+        <div style="height:14px"></div>
+        <button class="btn primary" id="modalGoProgress">View Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mock data (dynamic). Replace with API later if needed.
+    const data = {
+      student: { name: "Student" },
+      courses: [
+        { id: "A", name: "Mathematics", instructor: "Dr. Green", level: "Advanced", category: "STEM", completion: 0.32, desc: "Focus on problem-solving and applied reasoning." },
+        { id: "B", name: "Computer Science", instructor: "Ms. Violet", level: "Intermediate", category: "CS", completion: 0.47, desc: "Data structures, algorithms, and project work." },
+        { id: "C", name: "History", instructor: "Mr. Blue", level: "Beginner", category: "Humanities", completion: 0.67, desc: "Build timelines and improve reading comprehension." },
+        { id: "D", name: "Physics", instructor: "Dr. Neon", level: "Intermediate", category: "STEM", completion: 0.54, desc: "Concepts, labs, and practice sets." },
+        { id: "E", name: "English", instructor: "Ms. Rose", level: "Advanced", category: "Language", completion: 0.71, desc: "Writing, grammar, and critical analysis." }
+      ],
+      assignmentsCount: 2
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function setStats() {
+      const totalCourses = data.courses.length;
+      const avg = data.courses.reduce((s,c)=>s+c.completion,0) / Math.max(1,totalCourses);
+      $("statCourses").textContent = `${totalCourses} Courses`;
+      $("statOverall").textContent = `${Math.round(avg*100)}% Progress`;
+      $("statAssignments").textContent = `${data.assignmentsCount} Assignments`;
+    }
+
+    function renderCourses() {
+      const grid = $("coursesGrid");
+      grid.innerHTML = "";
+
+      data.courses.forEach(course => {
+        const card = document.createElement("div");
+        card.className = "course-card";
+        card.innerHTML = `
+          <div class="course-top">
+            <div class="course-name">${course.name}</div>
+            <div class="badge">${Math.round(course.completion*100)}% done</div>
+          </div>
+          <div class="course-meta">
+            <div>Instructor: <b>${course.instructor}</b></div>
+            <div>Level: <b>${course.level}</b></div>
+            <div>Category: <b>${course.category}</b></div>
+          </div>
+        `;
+        card.addEventListener("click", () => openCourseModal(course));
+        grid.appendChild(card);
+      });
+    }
+
+    function renderProgress() {
+      const list = $("progressList");
+      list.innerHTML = "";
+
+      data.courses.slice(0,3).forEach(course => {
+        const item = document.createElement("div");
+        item.className = "progress-item";
+        item.innerHTML = `
+          <div class="row">
+            <div class="label">Class ${course.id}</div>
+            <div class="pct">${Math.round(course.completion*100)}%</div>
+          </div>
+          <div class="bar">
+            <span data-pct="${course.completion*100}"></span>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+
+      // Animate bars
+      requestAnimationFrame(() => {
+        [...document.querySelectorAll(".bar > span")].forEach(span => {
+          span.style.width = span.dataset.pct + "%";
+        });
+      });
+    }
+
+    // Modal handling
+    function openCourseModal(course){
+      $("modalTitle").textContent = course.name;
+      $("modalInstructor").textContent = course.instructor;
+      $("modalLevel").textContent = course.level;
+      $("modalCategory").textContent = course.category;
+      $("modalCompletion").textContent = `${Math.round(course.completion*100)}%`;
+      $("modalDesc").textContent = course.desc;
+
+      $("courseModalOverlay").style.display = "flex";
+
+      $("modalGoProgress").onclick = () => {
+        window.location.href = "progress.html";
+      };
+    }
+    $("modalClose").onclick = () => $("courseModalOverlay").style.display = "none";
+    $("courseModalOverlay").onclick = (e) => {
+      if (e.target === $("courseModalOverlay")) $("courseModalOverlay").style.display = "none";
+    };
+
+    // Init
+    setStats();
+    renderCourses();
+    renderProgress();
+  </script>
+</body>
+</html>

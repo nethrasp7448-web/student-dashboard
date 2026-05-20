@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-light: #7c8eef;
+            --secondary: #764ba2;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border: #475569;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --accent: #06b6d4;
+        }
+
+        body.light-mode {
+            --bg-dark: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-hover: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 30px 0;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin: 10px 0;
+            transition: transform 0.2s ease;
+        }
+
+        .sidebar li:hover {
+            transform: translateX(10px);
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 12px 25px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .sidebar li.active a {
+            background: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 250px;
+            flex: 1;
+            padding: 30px;
+            background: var(--bg-dark);
+        }
+
+        /* Top Bar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            background: var(--bg-card);
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .topbar input {
+            flex: 1;
+            padding: 10px 15px;
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .topbar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: 30px;
+        }
+
+        .profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+        }
+
+        #username {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Heading */
+        h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .box:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .box h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .setting-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Buttons */
+        button {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #8b5bb0;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background: var(--bg-hover);
+            border-radius: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .toggle-switch.active {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            top: 1px;
+            left: 1px;
+            transition: left 0.3s ease;
+        }
+
+        .toggle-switch.active::after {
+            left: 27px;
+        }
+
+        /* Color Picker */
+        .color-picker {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.active {
+            border-color: var(--text-primary);
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+        }
+
+        .color-option.active::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            text-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Notification Toast */
+        .notification-toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--success);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            animation: slideIn 0.4s ease;
+            font-weight: 600;
+        }
+
+        .notification-toast.warning {
+            background: var(--warning);
+        }
+
+        .notification-toast.error {
+            background: var(--danger);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        .notification-toast.hide {
+            animation: slideOut 0.4s ease forwards;
+        }
+
+        /* Profile Edit Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            border: 1px solid var(--border);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .modal-content input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn-cancel {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .btn-cancel:hover {
+            background: var(--border);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 0;
+                overflow: hidden;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .topbar input {
+                width: 100%;
+            }
+
+            .profile {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <aside class="sidebar">
+        <div class="logo">🎓</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="classes.html">Classes</a></li>
+            <li><a href="records.html">Records</a></li>
+            <li><a href="bookmarks.html">Bookmarks</a></li>
+            <li><a href="message.html">Message</a></li>
+            <li class="active"><a href="settings.html">Settings</a></li>
+        </ul>
+    </aside>
+    <main class="main">
+        <div class="topbar">
+            <input type="text" placeholder="Search...">
+            <div class="profile">
+                <img src="https://th.bing.com/th/id/OIP.wIGA-Kk5wkAIsKYIa3u1HgHaHa?w=188&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Profile">
+                <span id="username">Student</span>
+            </div>
+        </div>
+
+        <h2>⚙️ Settings</h2>
+
+        <!-- Profile Settings -->
+        <div class="grid">
+            <div class="box">
+                <h3>👤 Profile Settings</h3>
+                <div class="setting-item">
+                    <div>
+                        <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 5px;">Your Name</p>
+                        <p id="settings-name" style="font-weight: 600; font-size: 16px;">Student</p>
+                    </div>
+                    <button onclick="openModal()">Edit</button>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 5px;">Email Address</p>
+                        <p style="font-weight: 600; font-size: 16px;">student@school.edu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theme Color Selection -->
+            <div class="box">
+                <h3>🎨 Theme Color</h3>
+                <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 15px;">Choose your favorite theme color</p>
+                <div class="color-picker">
+                    <div class="color-option active" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" onclick="changeTheme('#667eea', '#764ba2', 'purple')" title="Purple"></div>
+                    <div class="color-option" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);" onclick="changeTheme('#f093fb', '#f5576c', 'pink')" title="Pink"></div>
+                    <div class="color-option" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);" onclick="changeTheme('#4facfe', '#00f2fe', 'cyan')" title="Cyan"></div>
+                    <div class="color-option" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);" onclick="changeTheme('#43e97b', '#38f9d7', 'green')" title="Green"></div>
+                    <div class="color-option" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);" onclick="changeTheme('#fa709a', '#fee140', 'orange')" title="Orange"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preferences -->
+        <div class="grid">
+            <div class="box">
+                <h3>🌙 Display Preferences</h3>
+                <div class="setting-item">
+                    <span class="setting-label">🌙 Dark Mode</span>
+                    <div class="toggle-switch" id="darkModeToggle" onclick="toggleDarkMode()"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">✨ Enable Animations</span>
+                    <div class="toggle-switch active" id="animationToggle" onclick="toggleAnimations()"></div>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="box">
+                <h3>🔔 Notifications</h3>
+                <div class="setting-item">
+                    <span class="setting-label">📨 Email Notifications</span>
+                    <div class="toggle-switch active" id="emailNotifToggle" onclick="toggleEmailNotif()"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">💬 Message Alerts</span>
+                    <div class="toggle-switch active" id="messageNotifToggle" onclick="toggleMessageNotif()"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">📢 Class Updates</span>
+                    <div class="toggle-switch" id="classNotifToggle" onclick="toggleClassNotif()"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Actions -->
+        <div class="grid">
+            <div class="box">
+                <h3>🔐 Account Security</h3>
+                <button onclick="changePassword()" style="width: 100%; margin-bottom: 12px;">Change Password</button>
+                <button onclick="twoFactorAuth()" class="btn-secondary" style="width: 100%;">Enable 2FA</button>
+            </div>
+
+            <div class="box">
+                <h3>⚡ Quick Actions</h3>
+                <button onclick="resetSettings()" style="width: 100%; margin-bottom: 12px;">Reset to Default</button>
+                <button onclick="logout()" class="btn-secondary" style="width: 100%;">Logout</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal" id="editModal">
+    <div class="modal-content">
+        <h3>Edit Your Name</h3>
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <div class="modal-buttons">
+            <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+            <button onclick="saveName()">Save</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Load settings from localStorage on page load
+    document.addEventListener('DOMContentLoaded', loadSettings);
+
+    // Notification function
+    function showNotification(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `notification-toast ${type}`;
+        
+        const icons = {
+            success: '✓',
+            warning: '⚠',
+            error: '✕'
+        };
+        
+        toast.innerHTML = `<span>${icons[type]}</span><span>${message}</span>`;
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.classList.add('hide');
+            setTimeout(() => toast.remove(), 400);
+        }, 3000);
+    }
+
+    // Profile Modal Functions
+    function openModal() {
+        document.getElementById('editModal').classList.add('show');
+        document.getElementById('nameInput').value = document.getElementById('settings-name').textContent;
+    }
+
+    function closeModal() {
+        document.getElementById('editModal').classList.remove('show');
+    }
+
+    function saveName() {
+        const newName = document.getElementById('nameInput').value.trim();
+        if (newName === '') {
+            showNotification('Name cannot be empty!', 'error');
+            return;
+        }
+        document.getElementById('settings-name').textContent = newName;
+        document.getElementById('username').textContent = newName;
+        localStorage.setItem('userName', newName);
+        closeModal();
+        showNotification(`✨ Name updated to "${newName}"!`, 'success');
+    }
+
+    // Theme Color Functions
+    function changeTheme(color1, color2, name) {
+        document.documentElement.style.setProperty('--primary', color1);
+        document.documentElement.style.setProperty('--primary-light', adjustColor(color1, 10));
+        document.documentElement.style.setProperty('--secondary', color2);
+        
+        // Update active color indicator
+        document.querySelectorAll('.color-option').forEach(el => {
+            el.classList.remove('active');
+        });
+        event.target.closest('.color-option').classList.add('active');
+        
+        localStorage.setItem('themeColor', JSON.stringify({color1, color2, name}));
+        showNotification(`🎨 Theme changed to ${name}!`, 'success');
+    }
+
+    // Helper to adjust color brightness
+    function adjustColor(color, percent) {
+        let num = parseInt(color.replace("#",""), 16);
+        let amt = Math.round(2.55 * percent);
+        let R = (num >> 16) + amt;
+        let G = (num >> 8 & 0x00FF) + amt;
+        let B = (num & 0x0000FF) + amt;
+        return "#" + (0x1000000 + (R<255?R<1?0:R:255)*0x10000 +
+            (G<255?G<1?0:G:255)*0x100 + (B<255?B<1?0:B:255))
+            .toString(16).slice(1);
+    }
+
+    // Dark Mode Toggle
+    function toggleDarkMode() {
+        const toggle = document.getElementById('darkModeToggle');
+        toggle.classList.toggle('active');
+        document.body.classList.toggle('light-mode');
+        
+        const isDarkMode = !document.body.classList.contains('light-mode');
+        localStorage.setItem('darkMode', isDarkMode);
+        
+        const message = isDarkMode ? '🌙 Dark mode enabled!' : '☀️ Light mode enabled!';
+        showNotification(message, 'success');
+    }
+
+    // Animations Toggle
+    function toggleAnimations() {
+        const toggle = document.getElementById('animationToggle');
+        toggle.classList.toggle('active');
+        const isEnabled = toggle.classList.contains('active');
+        localStorage.setItem('animationsEnabled', isEnabled);
+        
+        showNotification(isEnabled ? '✨ Animations enabled!' : '⏸️ Animations disabled!', 'success');
+    }
+
+    // Email Notifications Toggle
+    function toggleEmailNotif() {
+        const toggle = document.getElementById('emailNotifToggle');
+        toggle.classList.toggle('active');
+        const isEnabled = toggle.classList.contains('active');
+        localStorage.setItem('emailNotif', isEnabled);
+        
+        showNotification(isEnabled ? '📨 Email notifications enabled!' : '📨 Email notifications disabled!', 'success');
+    }
+
+    // Message Notifications Toggle
+    function toggleMessageNotif() {
+        const toggle = document.getElementById('messageNotifToggle');
+        toggle.classList.toggle('active');
+        const isEnabled = toggle.classList.contains('active');
+        localStorage.setItem('messageNotif', isEnabled);
+        
+        showNotification(isEnabled ? '💬 Message alerts enabled!' : '💬 Message alerts disabled!', 'success');
+    }
+
+    // Class Notifications Toggle
+    function toggleClassNotif() {
+        const toggle = document.getElementById('classNotifToggle');
+        toggle.classList.toggle('active');
+        const isEnabled = toggle.classList.contains('active');
+        localStorage.setItem('classNotif', isEnabled);
+        
+        showNotification(isEnabled ? '📢 Class updates enabled!' : '📢 Class updates disabled!', 'success');
+    }
+
+    // Security Functions
+    function changePassword() {
+        showNotification('🔐 Password change page will open (demo)', 'warning');
+        // In real app, this would navigate to a password change page
+    }
+
+    function twoFactorAuth() {
+        showNotification('✓ Two-factor authentication enabled!', 'success');
+        localStorage.setItem('twoFactorEnabled', true);
+    }
+
+    function resetSettings() {
+        if (confirm('Are you sure you want to reset all settings to default?')) {
+            localStorage.clear();
+            location.reload();
+        }
+    }
+
+    function logout() {
+        showNotification('👋 Logging out...', 'warning');
+        setTimeout(() => {
+            alert('You have been logged out. Redirecting to login page...');
+            // window.location.href = 'login.html';
+        }, 2000);
+    }
+
+    // Load Settings from LocalStorage
+    function loadSettings() {
+        // Load user name
+        const savedName = localStorage.getItem('userName');
+        if (savedName) {
+            document.getElementById('settings-name').textContent = savedName;
+            document.getElementById('username').textContent = savedName;
+        }
+
+        // Load theme color
+        const savedTheme = localStorage.getItem('themeColor');
+        if (savedTheme) {
+            const theme = JSON.parse(savedTheme);
+            document.documentElement.style.setProperty('--primary', theme.color1);
+            document.documentElement.style.setProperty('--secondary', theme.color2);
+        }
+
+        // Load dark mode
+        const darkMode = localStorage.getItem('darkMode') === 'true';
+        if (darkMode) {
+            document.body.classList.add('light-mode');
+            document.getElementById('darkModeToggle').classList.remove('active');
+        } else {
+            document.getElementById('darkModeToggle').classList.add('active');
+        }
+
+        // Load notification preferences
+        const emailNotif = localStorage.getItem('emailNotif') !== 'false';
+        const messageNotif = localStorage.getItem('messageNotif') !== 'false';
+        const classNotif = localStorage.getItem('classNotif') === 'true';
+
+        if (!emailNotif) document.getElementById('emailNotifToggle').classList.remove('active');
+        if (!messageNotif) document.getElementById('messageNotifToggle').classList.remove('active');
+        if (classNotif) document.getElementById('classNotifToggle').classList.add('active');
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById('editModal');
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+</script>
+</body>
+</html>

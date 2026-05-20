@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Classes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --text-light: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 100%);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: rgba(15, 23, 42, 0.95);
+            border-right: 1px solid var(--border-color);
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 3px;
+        }
+
+        .logo {
+            font-size: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar a {
+            color: var(--text-light);
+            text-decoration: none;
+            display: block;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar a:hover {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+
+        .sidebar li.active a {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+
+        .main {
+            margin-left: 280px;
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            max-height: 100vh;
+        }
+
+        .main::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .main::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .main::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            gap: 20px;
+        }
+
+        .topbar input {
+            flex: 1;
+            max-width: 400px;
+            padding: 12px 16px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .topbar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        .topbar input::placeholder {
+            color: #64748b;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 20px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+        }
+
+        .profile span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        h2 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .subject-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.05) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(236, 72, 153, 0.1) 100%);
+        }
+
+        .subject-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 13px;
+            color: #94a3b8;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 40px 0 20px 0;
+            color: white;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 12px;
+        }
+
+        .chapters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .chapter-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .chapter-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+        }
+
+        .chapter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 16px;
+        }
+
+        .chapter-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            font-weight: 700;
+            color: white;
+            font-size: 18px;
+        }
+
+        .chapter-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .chapter-topics {
+            margin-bottom: 16px;
+        }
+
+        .topic {
+            padding: 8px 12px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #cbd5e1;
+            border-left: 3px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topic.important {
+            border-left-color: var(--warning);
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .important-badge {
+            background: var(--warning);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .chapter-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .completion {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .completion.completed {
+            color: var(--success);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(99, 102, 241, 0.05) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            border-top: 3px solid var(--success);
+        }
+
+        .box h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .box p {
+            padding: 10px 0;
+            color: #cbd5e1;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(52, 65, 84, 0.5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .box p:last-child {
+            border-bottom: none;
+        }
+
+        .date-badge {
+            background: rgba(99, 102, 241, 0.2);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .subject-filter {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 80px;
+                padding: 20px 10px;
+            }
+
+            .sidebar a {
+                padding: 12px 8px;
+                font-size: 12px;
+            }
+
+            .logo {
+                font-size: 30px;
+            }
+
+            .main {
+                margin-left: 80px;
+                padding: 20px;
+            }
+
+            .topbar {
+                flex-direction: column;
+            }
+
+            .topbar input {
+                max-width: 100%;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chapters-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <aside class="sidebar">
+        <div class="logo">🎓</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li class="active"><a href="classes.html">Classes</a></li>
+            <li><a href="records.html">Records</a></li>
+            <li><a href="bookmarks.html">Bookmarks</a></li>
+            <li><a href="message.html">Message</a></li>
+            <li><a href="setting.html">Settings</a></li>
+        </ul>
+    </aside>
+    <main class="main">
+        <div class="topbar">
+            <input type="text" id="searchInput" placeholder="Search subjects, chapters...">
+            <div class="profile">
+                <img src="https://th.bing.com/th/id/OIP.wIGA-Kk5wkAIsKYIa3u1HgHaHa?w=188&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Profile">
+                <span id="username">Student</span>
+            </div>
+        </div>
+
+        <h2>📚 My Classes</h2>
+
+        <!-- Subject Overview Cards -->
+        <div class="subjects-grid" id="subjectsGrid">
+            <!-- Dynamically populated -->
+        </div>
+
+        <!-- Subject Filter -->
+        <div class="subject-filter">
+            <button class="filter-btn active" onclick="filterSubject('all')">All Subjects</button>
+            <button class="filter-btn" onclick="filterSubject('Mathematics')">Mathematics</button>
+            <button class="filter-btn" onclick="filterSubject('Physics')">Physics</button>
+            <button class="filter-btn" onclick="filterSubject('Chemistry')">Chemistry</button>
+            <button class="filter-btn" onclick="filterSubject('English')">English</button>
+        </div>
+
+        <!-- Chapters Section -->
+        <div id="chaptersSection"></div>
+
+        <!-- Upcoming Events -->
+        <div class="section-title">📅 Upcoming Exams & Assignments</div>
+        <div class="grid">
+            <div class="box">
+                <h3>📝 Upcoming Exams</h3>
+                <p>
+                    Mathematics - Algebra & Functions
+                    <span class="date-badge">Dec 15</span>
+                </p>
+                <p>
+                    Physics - Thermodynamics
+                    <span class="date-badge">Dec 18</span>
+                </p>
+                <p>
+                    Chemistry - Periodic Table & Bonding
+                    <span class="date-badge">Dec 20</span>
+                </p>
+                <p>
+                    English - Literature Analysis
+                    <span class="date-badge">Dec 22</span>
+                </p>
+            </div>
+            <div class="box">
+                <h3>✅ Assignments Due</h3>
+                <p>
+                    Physics Lab Report - Velocity & Acceleration
+                    <span class="date-badge">Dec 12</span>
+                </p>
+                <p>
+                    English Essay - Shakespeare's Themes
+                    <span class="date-badge">Dec 14</span>
+                </p>
+                <p>
+                    Chemistry Project - Crystal Structures
+                    <span class="date-badge">Dec 16</span>
+                </p>
+                <p>
+                    Mathematics Problem Set - Integration
+                    <span class="date-badge">Dec 18</span>
+                </p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    const subjectsData = {
+        Mathematics: {
+            score: 85,
+            icon: '📐',
+            color: '#6366f1',
+            chapters: [
+                {
+                    number: 1,
+                    title: 'Functions & Relations',
+                    topics: [
+                        { name: 'Domain & Range', important: false },
+                        { name: 'Composite Functions', important: true },
+                        { name: 'Inverse Functions', important: true },
+                        { name: 'Graphing Techniques', important: false }
+                    ]
+                },
+                {
+                    number: 2,
+                    title: 'Algebra & Equations',
+                    topics: [
+                        { name: 'Linear Equations', important: false },
+                        { name: 'Quadratic Equations', important: true },
+                        { name: 'Polynomial Division', important: true },
+                        { name: 'Systems of Equations', important: false }
+                    ]
+                },
+                {
+                    number: 3,
+                    title: 'Calculus Basics',
+                    topics: [
+                        { name: 'Limits & Continuity', important: true },
+                        { name: 'Derivatives', important: true },
+                        { name: 'Integration', important: true },
+                        { name: 'Applications', important: false }
+                    ]
+                }
+            ]
+        },
+        Physics: {
+            score: 72,
+            icon: '⚛️',
+            color: '#ec4899',
+            chapters: [
+                {
+                    number: 1,
+                    title: 'Mechanics & Motion',
+                    topics: [
+                        { name: 'Kinematics', important: true },
+                        { name: 'Newton\'s Laws', important: true },
+                        { name: 'Momentum & Collisions', important: true },
+                        { name: 'Work & Energy', important: false }
+                    ]
+                },
+                {
+                    number: 2,
+                    title: 'Thermodynamics',
+                    topics: [
+                        { name: 'Heat Transfer', important: false },
+                        { name: 'First Law', important: true },
+                        { name: 'Entropy & Disorder', important: true },
+                        { name: 'Gas Laws', important: false }
+                    ]
+                },
+                {
+                    number: 3,
+                    title: 'Waves & Oscillations',
+                    topics: [
+                        { name: 'Simple Harmonic Motion', important: true },
+                        { name: 'Wave Properties', important: true },
+                        { name: 'Sound & Acoustics', important: false },
+                        { name: 'Light & Optics', important: true }
+                    ]
+                }
+            ]
+        },
+        Chemistry: {
+            score: 68,
+            icon: '🧪',
+            color: '#10b981',
+            chapters: [
+                {
+                    number: 1,
+                    title: 'Atomic Structure',
+                    topics: [
+                        { name: 'Electron Configuration', important: true },
+                        { name: 'Periodic Table Trends', important: true },
+                        { name: 'Quantum Numbers', important: true },
+                        { name: 'Isotopes', important: false }
+                    ]
+                },
+                {
+                    number: 2,
+                    title: 'Chemical Bonding',
+                    topics: [
+                        { name: 'Ionic Bonds', important: true },
+                        { name: 'Covalent Bonds', important: true },
+                        { name: 'Metallic Bonding', important: false },
+                        { name: 'Electronegativity', important: true }
+                    ]
+                },
+                {
+                    number: 3,
+                    title: 'Reactions & Stoichiometry',
+                    topics: [
+                        { name: 'Balancing Equations', important: true },
+                        { name: 'Molar Calculations', important: true },
+                        { name: 'Types of Reactions', important: false },
+                        { name: 'Redox Reactions', important: true }
+                    ]
+                }
+            ]
+        },
+        English: {
+            score: 91,
+            icon: '📖',
+            color: '#f59e0b',
+            chapters: [
+                {
+                    number: 1,
+                    title: 'Literature Analysis',
+                    topics: [
+                        { name: 'Character Development', important: true },
+                        { name: 'Themes & Motifs', important: true },
+                        { name: 'Symbolism', important: true },
+                        { name: 'Literary Devices', important: false }
+                    ]
+                },
+                {
+                    number: 2,
+                    title: 'Writing Skills',
+                    topics: [
+                        { name: 'Essay Structure', important: true },
+                        { name: 'Grammar & Syntax', important: false },
+                        { name: 'Argumentative Writing', important: true },
+                        { name: 'Creative Writing', important: false }
+                    ]
+                },
+                {
+                    number: 3,
+                    title: 'Poetry & Drama',
+                    topics: [
+                        { name: 'Shakespeare\'s Works', important: true },
+                        { name: 'Poetic Devices', important: true },
+                        { name: 'Verse Forms', important: false },
+                        { name: 'Dramatic Structure', important: true }
+                    ]
+                }
+            ]
+        }
+    };
+
+    let currentFilter = 'all';
+
+    function initDashboard() {
+        renderSubjectCards();
+        renderChapters();
+    }
+
+    function renderSubjectCards() {
+        const grid = document.getElementById('subjectsGrid');
+        grid.innerHTML = '';
+
+        Object.entries(subjectsData).forEach(([subject, data]) => {
+            const card = document.createElement('div');
+            card.className = 'subject-card';
+            card.style.cursor = 'pointer';
+            card.onclick = () => {
+                currentFilter = subject;
+                updateFilterButtons(subject);
+                renderChapters();
+                document.getElementById('chaptersSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+
+            const percentage = data.score;
+            card.innerHTML = `
+                <div style="font-size: 24px; margin-bottom: 8px;">${data.icon}</div>
+                <div class="subject-name">${subject}</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${percentage}%"></div>
+                </div>
+                <div class="progress-text">
+                    <span>Progress</span>
+                    <span style="color: var(--primary); font-weight: 600;">${percentage}%</span>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function renderChapters() {
+        const section = document.getElementById('chaptersSection');
+        section.innerHTML = '';
+
+        const subjectsToShow = currentFilter === 'all' 
+            ? Object.entries(subjectsData)
+            : [[currentFilter, subjectsData[currentFilter]]];
+
+        subjectsToShow.forEach(([subject, data]) => {
+            const subjectSection = document.createElement('div');
+            subjectSection.style.marginBottom = '40px';
+
+            const title = document.createElement('div');
+            title.className = 'section-title';
+            title.innerHTML = `${data.icon} ${subject} - Chapters`;
+            subjectSection.appendChild(title);
+
+            const container = document.createElement('div');
+            container.className = 'chapters-container';
+
+            data.chapters.forEach((chapter) => {
+                const card = document.createElement('div');
+                card.className = 'chapter-card';
+
+                const importantTopics = chapter.topics.filter(t => t.important).length;
+                const topicsHtml = chapter.topics.map(topic => `
+                    <div class="topic ${topic.important ? 'important' : ''}">
+                        <span>${topic.name}</span>
+                        ${topic.important ? '<span class="important-badge">Important</span>' : ''}
+                    </div>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="chapter-header">
+                        <div class="chapter-number">${chapter.number}</div>
+                    </div>
+                    <div class="chapter-title">${chapter.title}</div>
+                    <div class="chapter-topics">${topicsHtml}</div>
+                    <div class="chapter-footer">
+                        <span class="completion">${importantTopics} Important Topics</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            subjectSection.appendChild(container);
+            section.appendChild(subjectSection);
+        });
+    }
+
+    function updateFilterButtons(subject) {
+        document.querySelectorAll('.filter-btn').forEach((btn, index) => {
+            if (subject === 'all' && index === 0) {
+                btn.classList.add('active');
+            } else if (btn.textContent.trim() === subject) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+    }
+
+    function filterSubject(subject) {
+        currentFilter = subject;
+        updateFilterButtons(subject);
+        renderChapters();
+        
+        if (subject !== 'all') {
+            document.getElementById('chaptersSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    // Search functionality
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const chapters = document.querySelectorAll('.chapter-card');
+        
+        if (query.trim() === '') {
+            chapters.forEach(chapter => {
+                chapter.style.display = 'block';
+            });
+        } else {
+            chapters.forEach(chapter => {
+                const text = chapter.textContent.toLowerCase();
+                chapter.style.display = text.includes(query) ? 'block' : 'none';
+            });
+        }
+    });
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', initDashboard);
+</script>
+</body>
+</html>
